@@ -1,8 +1,8 @@
 import torch
 from torch import nn
 
-from .transformer import DecoderLayer
-from ..utils import get_activation
+from transformer import DecoderLayer
+from utils import get_activation
 
 
 class ShakeSpeareGPT_DecoderOnly(nn.Module):
