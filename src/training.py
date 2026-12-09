@@ -13,9 +13,6 @@ if not __package__:  # Also allow python src/training.py with package-relative m
 
 from src.dataset import prepare_datasets
 from src.models.dispacther import MODEL_CLASSES, MODEL_DICTIONARY, MODEL_IDS, resolve_model_name
-from src.models.ModernTransformer import ModernTransformer
-from src.modern_training import evaluate_modern_transformer, train_modern_transformer
-
 
 
 def split_dataset(dataset):
@@ -29,16 +26,12 @@ def split_dataset(dataset):
 
 
 def batch_loss(model, x, y):
-    if isinstance(model, ModernTransformer):
-        return model(x, targets=y).loss  # Include weighted MoE/router objectives.
     logits = model(x)
     return F.cross_entropy(logits.flatten(0, 1), y.flatten())
 
 
 @torch.no_grad()
 def evaluate(model, loader, device):
-    if isinstance(model, ModernTransformer):
-        return evaluate_modern_transformer(model, loader, device)  # CE only.
     model.eval()
     total_loss = 0.0
     tokens = 0
@@ -141,11 +134,6 @@ def main():
     if args.model == "Transformer":
         model_args["n_encoder_layers"] = args.n_encoder_layers
     model = MODEL_DICTIONARY[args.model](**model_args).to(device)
-    if args.model == "ModernTransformer":
-        train_modern_transformer(model, train_loader, val_loader, device=device,
-                                 lr=args.lr, eval_every=args.eval_every,
-                                 checkpoint_path=args.checkpoint, tokenizer=tokenizer)
-        return
     optimizer = torch.optim.Adam(model.parameters(), lr=args.lr)
 
     def save_best(step, val_loss):
