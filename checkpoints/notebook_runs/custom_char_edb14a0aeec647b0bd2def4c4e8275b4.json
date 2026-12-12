@@ -1,0 +1,34 @@
+{
+  "run_id": "edb14a0aeec647b0bd2def4c4e8275b4",
+  "model_name": "Decoder Only",
+  "model_args": {
+    "vocab_size": 65,
+    "block_size": 1024,
+    "d_model": 128,
+    "dim_feedforward": 512,
+    "n_heads": 8,
+    "n_decoder_layers": 4,
+    "norm_first": true,
+    "activation": "gelu"
+  },
+  "tokenizer": "char",
+  "training": {
+    "loss_function": "torch.nn.functional.cross_entropy",
+    "mode": "steps",
+    "optimizer": "Adam",
+    "learning_rate": 0.003,
+    "batch_size": 128,
+    "epochs": 1,
+    "steps": 5000,
+    "eval_every": 100,
+    "validation_windows": 128,
+    "seed": 42
+  },
+  "best_step": 4700,
+  "best_val_loss": 1.4820266962051392,
+  "artifacts": {
+    "checkpoint": "custom_char_edb14a0aeec647b0bd2def4c4e8275b4.pt",
+    "loss_history": "loss_history/custom_char_edb14a0aeec647b0bd2def4c4e8275b4.csv",
+    "loss_plot": "loss_plots/custom_char_edb14a0aeec647b0bd2def4c4e8275b4.png"
+  }
+}
