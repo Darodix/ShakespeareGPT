@@ -69,7 +69,7 @@ class TokenDataset(Dataset):
 def prepare_datasets(text, block_size, tokenizer_type="char", vocab_size=1024):
     """Split raw text first; learn vocabulary/merges only on the training text."""
 
-    from tokenizer import TextTokenizer
+    from .tokenizer import TextTokenizer
     split = len(text) * 9 // 10
     tokenizer = TextTokenizer.train(text[:split], tokenizer_type, vocab_size)
     training = TokenDataset(tokenizer.encode(text[:split]), block_size)

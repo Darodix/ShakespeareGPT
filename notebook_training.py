@@ -14,14 +14,12 @@ from src.training import evaluate, train
 def train_notebook_run(
     model_type, model_args, tokenizer, train_loader, val_loader, *,
     device, checkpoint_dir, learning_rate, epochs, eval_every,
-    activation, n_encoder_layers, training_mode=None,
+    activation, training_mode=None,
 ):
     """Return run metadata, the reloaded model and tokenizer, checkpoint, history, and verified loss."""
     model_name = resolve_model_name(model_type)
     model_args = model_args.copy()
     model_args["activation"] = activation
-    if model_name == "Transformer":
-        model_args["n_encoder_layers"] = n_encoder_layers
 
     torch.manual_seed(42)
     # Reset the sampler too so training-cell reruns begin with the same batches.

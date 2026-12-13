@@ -12,7 +12,7 @@ if not __package__:  # Also allow python src/training.py with package-relative m
     sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from src.dataset import prepare_datasets
-from src.models.dispacther import MODEL_CLASSES, MODEL_DICTIONARY, MODEL_IDS, resolve_model_name
+from src.models.dispacther import MODEL_DICTIONARY, MODEL_IDS, resolve_model_name
 
 
 def split_dataset(dataset):
@@ -86,13 +86,12 @@ def train(model, train_loader, val_loader, optimizer, device, eval_every, save_b
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--data", type=Path, default=Path(__file__).resolve().parents[1] / "data/input.txt")
+    parser.add_argument("--data", type=Path, default=Path(__file__).resolve().parents[1] / "data/tiny_shakespeare/input.txt")
     parser.add_argument("--checkpoint", type=Path, default=None)
     parser.add_argument("--tokenizer", choices=("char", "bpe"), default="char")
     parser.add_argument("--vocab-size", type=int, default=1024, help="Target BPE vocabulary size")
     parser.add_argument("--model", type=resolve_model_name, choices=MODEL_DICTIONARY,
-                        default="Decoder Only", help="Registry name or legacy alias (custom/torch/transformer/modern)")
-    parser.add_argument("--n-encoder-layers", type=int, default=1)
+                        default="Decoder Only", help="Decoder Only (legacy alias: custom)")
     parser.add_argument("--n-decoder-layers", type=int, default=1)
     parser.add_argument("--steps", type=int, default=1000)
     parser.add_argument("--batch-size", type=int, default=32)
@@ -107,8 +106,6 @@ def main():
     if min(args.steps, args.batch_size, args.eval_every, args.block_size) < 1 or args.lr <= 0:
         parser.error("steps, batch-size, eval-every, block-size and lr must be positive")
 
-    if args.n_encoder_layers < 1:
-        parser.error("n-encoder-layers must be positive")
     if args.n_decoder_layers < 1:
         parser.error("n-decoder-layers must be positive")
     if args.checkpoint is None:
@@ -131,8 +128,6 @@ def main():
     model_args = dict(vocab_size=tokenizer.vocab_size, block_size=args.block_size,
                       d_model=args.d_model, n_heads=args.n_heads,
                       n_decoder_layers=args.n_decoder_layers)
-    if args.model == "Transformer":
-        model_args["n_encoder_layers"] = args.n_encoder_layers
     model = MODEL_DICTIONARY[args.model](**model_args).to(device)
     optimizer = torch.optim.Adam(model.parameters(), lr=args.lr)
 

@@ -4,18 +4,13 @@ Keep the historical filename ``dispacther.py`` for existing imports. Display
 names are canonical; aliases let older CLI commands and checkpoints still load.
 """
 
-from models.decoderonly import ShakeSpeareGPT_DecoderOnly
-from models.transformer import Transformer
+from .decoderonly import ShakeSpeareGPT_DecoderOnly
 
 MODEL_DICTIONARY = {
     "Decoder Only": ShakeSpeareGPT_DecoderOnly,
-    "Transformer": Transformer,
 }
 
-MODEL_ALIASES = {
-    "custom": "Decoder Only",
-    "transformer": "Transformer"
-}
+MODEL_ALIASES = {"custom": "Decoder Only"}
 
 # Stable file-friendly names also preserve the existing CLI checkpoint paths.
 MODEL_IDS = {name: alias for alias, name in MODEL_ALIASES.items()}
